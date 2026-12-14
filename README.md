@@ -1,6 +1,6 @@
 # VESTA – My Online Shop
 
-**Student code:** ____________  
+**Student code:** Kanybekova Nurperi  
 **My shop sells:** Clothing, shoes and accessories
 
 VESTA is a school project for Grade 10 ENG. It is a fashion shop with a modern frontend, a Python backend and an SQLite database. The project uses 16 of my own product records, registration/login, a shopping cart and an admin dashboard.
