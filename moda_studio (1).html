@@ -1,643 +1,164 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MODA STUDIO — Современный магазин одежды 2026</title>
-    <!-- Подключение Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Подключение шрифта Inter и Playfair Display для стильных заголовков -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        brand: {
-                            black: '#111111',
-                            gray: '#F5F5F7',
-                            accent: '#C8A97E', // Теплый песочно-золотой акцент
-                            accentHover: '#B39368'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELORA — Fashion Store</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-white text-brand-black font-sans antialiased selection:bg-brand-black selection:text-white">
+<body>
 
-    <!-- 1. ШАПКА САЙТА (HEADER) -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                
-                <!-- Мобильное меню (кнопка) -->
-                <div class="flex items-center md:hidden">
-                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-lg text-gray-600 hover:text-brand-black hover:bg-gray-100 focus:outline-none" aria-label="Открыть меню">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                </div>
+<header class="header">
+  <div class="topline">
+    Бесплатная доставка от 5000 сом · Новая коллекция уже здесь
+  </div>
 
-                <!-- Логотип бренда -->
-                <div class="flex-shrink-0 flex items-center">
-                    <a href="#" class="text-2xl font-bold tracking-widest uppercase text-brand-black">
-                        MODA<span class="font-light text-gray-500">STUDIO</span>
-                    </a>
-                </div>
+  <nav class="navbar">
+    <a href="#" class="logo">VELORA<span>.</span></a>
 
-                <!-- Навигация (Десктоп) -->
-                <nav class="hidden md:flex space-x-10">
-                    <a href="#catalog" class="text-sm font-medium text-gray-700 hover:text-brand-black transition-colors">Каталог</a>
-                    <a href="#new-arrivals" onclick="filterProducts('all')" class="text-sm font-medium text-gray-700 hover:text-brand-black transition-colors">Новинки 2026</a>
-                    <a href="#about" class="text-sm font-medium text-gray-700 hover:text-brand-black transition-colors">О нас</a>
-                </nav>
-
-                <!-- Иконка корзины со счетчиком -->
-                <div class="flex items-center">
-                    <button id="open-cart-btn" class="relative p-2.5 rounded-full hover:bg-brand-gray transition-colors group flex items-center gap-2" aria-label="Корзина">
-                        <svg class="w-6 h-6 text-brand-black group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
-                        </svg>
-                        <span class="hidden sm:inline text-sm font-medium">Корзина</span>
-                        <span id="cart-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-brand-black rounded-full transition-transform">
-                            0
-                        </span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Выпадающее мобильное меню -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-4 space-y-2">
-            <a href="#catalog" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-800 hover:bg-brand-gray">Каталог</a>
-            <a href="#new-arrivals" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-800 hover:bg-brand-gray">Новинки 2026</a>
-            <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-gray-800 hover:bg-brand-gray">О нас</a>
-        </div>
-    </header>
-
-    <!-- 2. ГЛАВНЫЙ БАННЕР (HERO SECTION) -->
-    <section class="relative bg-brand-gray overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <div class="relative z-10 pb-8 bg-brand-gray sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32 pt-10 sm:pt-16 lg:pt-24 px-4 sm:px-6 lg:px-8">
-                <main class="mx-auto max-w-7xl">
-                    <div class="sm:text-center lg:text-left">
-                        <span class="inline-block py-1 px-3 rounded-full bg-white text-xs font-semibold tracking-wider uppercase text-brand-black mb-4 shadow-sm">
-                            Весна / Лето
-                        </span>
-                        <h1 class="text-4xl tracking-tight font-bold text-brand-black sm:text-5xl md:text-6xl leading-tight">
-                            <span class="block">Новая коллекция</span>
-                            <span class="block font-serif italic font-normal text-brand-accent mt-1">2026</span>
-                        </h1>
-                        <p class="mt-4 text-base text-gray-600 sm:mt-6 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-6 lg:mx-0 font-light leading-relaxed">
-                            Эстетика минимализма, премиальные натуральные ткани и безупречный крой. Создайте свой базовый гардероб вне времени вместе с MODA STUDIO.
-                        </p>
-                        <div class="mt-8 sm:mt-10 sm:flex sm:justify-center lg:justify-start gap-4">
-                            <a href="#catalog" class="w-full sm:w-auto flex items-center justify-center px-8 py-4 border border-transparent text-sm font-medium rounded-full text-white bg-brand-black hover:bg-gray-800 transition-all shadow-md hover:shadow-lg">
-                                Смотреть каталог
-                            </a>
-                            <a href="#about" class="mt-3 sm:mt-0 w-full sm:w-auto flex items-center justify-center px-8 py-4 border border-gray-300 text-sm font-medium rounded-full text-brand-black bg-white hover:bg-gray-50 transition-all">
-                                О бренде
-                            </a>
-                        </div>
-                    </div>
-                </main>
-            </div>
-        </div>
-        <!-- Изображение баннера -->
-        <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-            <img class="h-72 w-full object-cover object-center sm:h-96 md:h-[500px] lg:w-full lg:h-full" 
-                 src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80" 
-                 onerror="this.src='https://placehold.co/1200x900/E5E5E5/111111?text=MODA+STUDIO+2026'"
-                 alt="Новая коллекция одежды 2026">
-        </div>
-    </section>
-
-    <!-- 3. КАТАЛОГ ТОВАРОВ -->
-    <section id="catalog" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div id="new-arrivals" class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-            <div>
-                <h2 class="text-3xl font-bold tracking-tight text-brand-black">Каталог</h2>
-                <p class="mt-2 text-sm text-gray-500">Выберите категорию и подходящий размер</p>
-            </div>
-
-            <!-- Фильтры категорий -->
-            <div id="category-filters" class="flex flex-wrap gap-2">
-                <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-brand-black text-white shadow-sm">
-                    Все
-                </button>
-                <button data-category="outerwear" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-brand-gray text-gray-700 hover:bg-gray-200">
-                    Верхняя одежда
-                </button>
-                <button data-category="hoodies" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-brand-gray text-gray-700 hover:bg-gray-200">
-                    Худи и свитшоты
-                </button>
-                <button data-category="pants" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-brand-gray text-gray-700 hover:bg-gray-200">
-                    Брюки
-                </button>
-                <button data-category="accessories" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-brand-gray text-gray-700 hover:bg-gray-200">
-                    Аксессуары
-                </button>
-            </div>
-        </div>
-
-        <!-- Сетка товаров -->
-        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
-            <!-- Карточки товаров рендерятся через JavaScript -->
-        </div>
-    </section>
-
-    <!-- БЛОК "О НАС" -->
-    <section id="about" class="bg-brand-gray py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="rounded-2xl overflow-hidden shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1000&q=80" 
-                         onerror="this.src='https://placehold.co/800x600/D4D4D8/111111?text=MODA+STUDIO+ATELIER'"
-                         alt="Шоурум MODA STUDIO" 
-                         class="w-full h-80 sm:h-96 object-cover">
-                </div>
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-widest text-brand-accent">Философия бренда</span>
-                    <h2 class="mt-2 text-3xl font-bold text-brand-black sm:text-4xl">Создано для ритма большого города</h2>
-                    <p class="mt-4 text-gray-600 leading-relaxed">
-                        MODA STUDIO — это локальный бренд современной базовой одежды. Мы отказываемся от мимолетных трендов в пользу продуманных силуэтов, тактильно приятных тканей и внимания к каждому шву.
-                    </p>
-                    <div class="mt-8 grid grid-cols-3 gap-4 border-t border-gray-200 pt-6">
-                        <div>
-                            <p class="text-2xl font-bold text-brand-black">100%</p>
-                            <p class="text-xs text-gray-500 mt-1">Натуральный хлопок и шерсть</p>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold text-brand-black">24/7</p>
-                            <p class="text-xs text-gray-500 mt-1">Быстрая доставка с примеркой</p>
-                        </div>
-                        <div>
-                            <p class="text-2xl font-bold text-brand-black">2026</p>
-                            <p class="text-xs text-gray-500 mt-1">Лимитированные дропы</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ПОДВАЛ САЙТА (FOOTER) -->
-    <footer class="bg-brand-black text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
-            <div>
-                <span class="text-xl font-bold tracking-widest uppercase">MODA<span class="font-light text-gray-400">STUDIO</span></span>
-                <p class="text-xs text-gray-400 mt-2">© 2026 MODA STUDIO. Все права защищены.</p>
-            </div>
-            <div class="flex space-x-6 text-sm text-gray-400">
-                <a href="#catalog" class="hover:text-white transition-colors">Каталог</a>
-                <a href="#about" class="hover:text-white transition-colors">О нас</a>
-                <a href="#" class="hover:text-white transition-colors">Доставка и возврат</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- 4. ВЫДВИЖНАЯ КОРЗИНА (CART DRAWER) -->
-    <div id="cart-modal" class="fixed inset-0 z-50 hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
-        <!-- Затемненный фон -->
-        <div id="cart-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity opacity-0"></div>
-
-        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
-            <div id="cart-panel" class="w-screen max-w-md transform transition-transform translate-x-full bg-white shadow-2xl flex flex-col justify-between">
-                
-                <!-- Верхняя часть корзины -->
-                <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
-                    <h2 class="text-lg font-bold text-brand-black" id="slide-over-title">Корзина покупок</h2>
-                    <button id="close-cart-btn" type="button" class="p-2 rounded-full text-gray-400 hover:text-brand-black hover:bg-brand-gray transition-colors">
-                        <span class="sr-only">Закрыть</span>
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
-
-                <!-- Список товаров в корзине -->
-                <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
-                    <!-- Содержимое рендерится через JS -->
-                </div>
-
-                <!-- Нижняя часть корзины (Итого и кнопка заказа) -->
-                <div id="cart-footer" class="border-t border-gray-100 px-6 py-6 bg-brand-gray/50">
-                    <div class="flex justify-between text-base font-medium text-brand-black mb-2">
-                        <p>Итого к оплате</p>
-                        <p id="cart-total-price" class="text-xl font-bold">0 ₽</p>
-                    </div>
-                    <p class="text-xs text-gray-500 mb-5">Бесплатная доставка при заказе от 10 000 ₽</p>
-                    <button id="checkout-btn" type="button" class="w-full flex justify-center items-center px-6 py-4 border border-transparent rounded-full shadow-sm text-base font-medium text-white bg-brand-black hover:bg-gray-800 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-                        Оформить заказ
-                    </button>
-                </div>
-
-            </div>
-        </div>
+    <div class="nav-links">
+      <a href="#catalog">Каталог</a>
+      <a href="#new">Новинки</a>
+      <a href="#sale">SALE</a>
+      <a href="#about">О нас</a>
     </div>
 
-    <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST NOTIFICATION) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div class="nav-actions">
+      <button onclick="focusSearch()">⌕</button>
+      <button onclick="showFavorites()">♡ <span id="favCount">0</span></button>
+      <button onclick="showCart()">♧ <span id="cartCount">0</span></button>
+    </div>
+  </nav>
+</header>
 
-    <!-- JAVASCRIPT ЛОГИКА МАГАЗИНА -->
-    <script>
-        // База данных товаров
-        const products = [
-            {
-                id: 1,
-                name: 'Оверсайз тренч Milano',
-                category: 'outerwear',
-                categoryLabel: 'Верхняя одежда',
-                price: 14900,
-                image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80',
-                sizes: ['S', 'M', 'L', 'XL']
-            },
-            {
-                id: 2,
-                name: 'Худи Heavy Cotton Graphite',
-                category: 'hoodies',
-                categoryLabel: 'Худи и свитшоты',
-                price: 6800,
-                image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80',
-                sizes: ['S', 'M', 'L', 'XL']
-            },
-            {
-                id: 3,
-                name: 'Шерстяные брюки палаццо',
-                category: 'pants',
-                categoryLabel: 'Брюки',
-                price: 8500,
-                image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80',
-                sizes: ['S', 'M', 'L']
-            },
-            {
-                id: 4,
-                name: 'Минималистичная сумка-тоут',
-                category: 'accessories',
-                categoryLabel: 'Аксессуары',
-                price: 5400,
-                image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80',
-                sizes: ['ONE SIZE']
-            },
-            {
-                id: 5,
-                name: 'Двубортное пальто из кашемира',
-                category: 'outerwear',
-                categoryLabel: 'Верхняя одежда',
-                price: 21500,
-                image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80',
-                sizes: ['S', 'M', 'L', 'XL']
-            },
-            {
-                id: 6,
-                name: 'Свитшот базовый Sand',
-                category: 'hoodies',
-                categoryLabel: 'Худи и свитшоты',
-                price: 5900,
-                image: 'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=800&q=80',
-                sizes: ['S', 'M', 'L', 'XL']
-            },
-            {
-                id: 7,
-                name: 'Карго брюки расслабленного кроя',
-                category: 'pants',
-                categoryLabel: 'Брюки',
-                price: 7900,
-                image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80',
-                sizes: ['S', 'M', 'L', 'XL']
-            },
-            {
-                id: 8,
-                name: 'Шарф из мериносовой шерсти',
-                category: 'accessories',
-                categoryLabel: 'Аксессуары',
-                price: 3900,
-                image: 'https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80',
-                sizes: ['ONE SIZE']
-            }
-        ];
+<main>
 
-        // Состояние приложения
-        let cart = [];
-        let selectedSizes = {}; // Хранит выбранный размер для каждой карточки товара { productId: 'M' }
-        let currentCategory = 'all';
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">COLLECTION 2026 / 2027</p>
+    <h1>ТВОЙ СТИЛЬ.<br>ТВОИ ПРАВИЛА.</h1>
+    <p>Одежда и аксессуары, которые говорят за тебя.</p>
+    <a href="#catalog" class="main-btn">СМОТРЕТЬ КОЛЛЕКЦИЮ ↗</a>
+  </div>
+  <div class="hero-image"></div>
+  <div class="hero-number">01 / 04</div>
+</section>
 
-        // Инициализация выбранных размеров по умолчанию
-        products.forEach(p => {
-            selectedSizes[p.id] = p.sizes.includes('M') ? 'M' : p.sizes[0];
-        });
+<section class="categories" id="catalog">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">FIND YOUR STYLE</p>
+      <h2>Наш каталог</h2>
+    </div>
+    <p>Всё для твоего идеального образа</p>
+  </div>
 
-        // Форматирование цены
-        function formatPrice(price) {
-            return price.toLocaleString('ru-RU') + ' ₽';
-        }
+  <div class="category-grid">
+    <div class="category-card" onclick="filterCategory('Женская одежда')">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700">
+      <span>01 / WOMEN</span>
+      <h3>Женская одежда ↗</h3>
+    </div>
 
-        // Рендер карточек товаров
-        function renderProducts(category = 'all') {
-            currentCategory = category;
-            const grid = document.getElementById('products-grid');
-            const filtered = category === 'all' 
-                ? products 
-                : products.filter(p => p.category === category);
+    <div class="category-card" onclick="filterCategory('Мужская одежда')">
+      <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=700">
+      <span>02 / MEN</span>
+      <h3>Мужская одежда ↗</h3>
+    </div>
 
-            grid.innerHTML = filtered.map(product => {
-                const activeSize = selectedSizes[product.id];
-                
-                const sizeButtons = product.sizes.map(size => {
-                    const isSelected = size === activeSize;
-                    return `
-                        <button 
-                            onclick="selectProductSize(${product.id}, '${size}')"
-                            class="px-2.5 py-1 text-xs font-medium rounded-md border transition-all ${
-                                isSelected 
-                                ? 'border-brand-black bg-brand-black text-white' 
-                                : 'border-gray-200 text-gray-700 hover:border-gray-400 bg-white'
-                            }">
-                            ${size}
-                        </button>
-                    `;
-                }).join('');
+    <div class="category-card" onclick="filterCategory('Обувь')">
+      <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=700">
+      <span>03 / SHOES</span>
+      <h3>Обувь ↗</h3>
+    </div>
 
-                return `
-                    <div class="group flex flex-col justify-between bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
-                        <div>
-                            <!-- Фото товара -->
-                            <div class="relative aspect-[3/4] w-full overflow-hidden bg-brand-gray">
-                                <img src="${product.image}" 
-                                     onerror="this.src='https://placehold.co/600x800/F5F5F7/111111?text=${encodeURIComponent(product.name)}'"
-                                     alt="${product.name}" 
-                                     class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-                                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-full text-[11px] font-medium text-gray-700">
-                                    ${product.categoryLabel}
-                                </span>
-                            </div>
+    <div class="category-card" onclick="filterCategory('Сумки')">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700">
+      <span>04 / BAGS</span>
+      <h3>Сумки ↗</h3>
+    </div>
 
-                            <!-- Информация о товаре -->
-                            <div class="p-5 pb-3">
-                                <div class="flex justify-between items-start gap-2">
-                                    <h3 class="text-base font-semibold text-brand-black leading-snug">${product.name}</h3>
-                                    <p class="text-base font-bold text-brand-black whitespace-nowrap">${formatPrice(product.price)}</p>
-                                </div>
-                                
-                                <!-- Выбор размера -->
-                                <div class="mt-4">
-                                    <span class="text-xs text-gray-400 block mb-1.5">Размер:</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        ${sizeButtons}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+    <div class="category-card" onclick="filterCategory('Аксессуары')">
+      <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700">
+      <span>05 / ACCESSORIES</span>
+      <h3>Аксессуары ↗</h3>
+    </div>
+  </div>
+</section>
 
-                        <!-- Кнопка "В корзину" -->
-                        <div class="p-5 pt-2">
-                            <button 
-                                onclick="addToCart(${product.id})"
-                                class="w-full py-3 px-4 bg-brand-gray hover:bg-brand-black text-brand-black hover:text-white font-medium text-sm rounded-xl transition-colors duration-200 flex items-center justify-center gap-2">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                                </svg>
-                                В корзину
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
+<section class="products-section" id="new">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">CURATED FOR YOU</p>
+      <h2>Наша коллекция</h2>
+    </div>
+    <span class="product-total" id="productTotal"></span>
+  </div>
 
-        // Выбор размера в карточке
-        function selectProductSize(productId, size) {
-            selectedSizes[productId] = size;
-            renderProducts(currentCategory);
-        }
+  <div class="filters">
+    <input id="searchInput" placeholder="Поиск товаров..." oninput="renderProducts()">
 
-        // Фильтрация по категориям
-        function filterProducts(category) {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                if (btn.dataset.category === category) {
-                    btn.classList.remove('bg-brand-gray', 'text-gray-700', 'hover:bg-gray-200');
-                    btn.classList.add('bg-brand-black', 'text-white', 'shadow-sm');
-                } else {
-                    btn.classList.add('bg-brand-gray', 'text-gray-700', 'hover:bg-gray-200');
-                    btn.classList.remove('bg-brand-black', 'text-white', 'shadow-sm');
-                }
-            });
-            renderProducts(category);
-        }
+    <select id="categoryFilter" onchange="renderProducts()">
+      <option value="Все">Все категории</option>
+      <option value="Женская одежда">Женская одежда</option>
+      <option value="Мужская одежда">Мужская одежда</option>
+      <option value="Обувь">Обувь</option>
+      <option value="Сумки">Сумки</option>
+      <option value="Аксессуары">Аксессуары</option>
+    </select>
 
-        // Добавление товара в корзину
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            const size = selectedSizes[productId];
-            
-            // Проверяем, есть ли уже такой товар с таким же размером
-            const existingItemIndex = cart.findIndex(item => item.id === productId && item.size === size);
+    <select id="subFilter" onchange="renderProducts()">
+      <option value="Все">Все подкатегории</option>
+    </select>
 
-            if (existingItemIndex > -1) {
-                cart[existingItemIndex].quantity += 1;
-            } else {
-                cart.push({
-                    id: product.id,
-                    name: product.name,
-                    price: product.price,
-                    image: product.image,
-                    size: size,
-                    quantity: 1
-                });
-            }
+    <select id="sortFilter" onchange="renderProducts()">
+      <option value="default">Сортировка</option>
+      <option value="low">Сначала дешевле</option>
+      <option value="high">Сначала дороже</option>
+      <option value="name">По названию</option>
+    </select>
+  </div>
 
-            updateCartUI();
-            showToast(`«${product.name}» (${size}) добавлен в корзину`);
-        }
+  <div class="subcategory-list" id="subcategories"></div>
 
-        // Изменение количества товара в корзине
-        function updateQuantity(index, delta) {
-            cart[index].quantity += delta;
-            if (cart[index].quantity <= 0) {
-                cart.splice(index, 1);
-            }
-            updateCartUI();
-        }
+  <div class="products-grid" id="productsGrid"></div>
+</section>
 
-        // Удаление товара из корзины
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCartUI();
-        }
+<section class="promo" id="sale">
+  <div>
+    <p class="eyebrow">SPECIAL OFFER</p>
+    <h2>ТВОЯ ЛЮБИМАЯ<br>КОЛЛЕКЦИЯ ДО −30%</h2>
+    <p>Успей приобрести избранные модели по специальной цене.</p>
+    <a href="#catalog" class="main-btn">К ПОКУПКАМ ↗</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900">
+</section>
 
-        // Обновление интерфейса корзины
-        function updateCartUI() {
-            const badge = document.getElementById('cart-badge');
-            const container = document.getElementById('cart-items-container');
-            const totalEl = document.getElementById('cart-total-price');
-            const checkoutBtn = document.getElementById('checkout-btn');
+<section class="newsletter">
+  <p class="eyebrow">VELORA CLUB</p>
+  <h2>Будь в центре моды</h2>
+  <p>Получай новости о коллекциях и специальных предложениях.</p>
+  <form onsubmit="subscribe(event)">
+    <input type="email" placeholder="Твой email" required>
+    <button>ПОДПИСАТЬСЯ ↗</button>
+  </form>
+</section>
 
-            // Подсчет общего количества товаров
-            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-            badge.textContent = totalItems;
+</main>
 
-            // Анимация счетчика
-            badge.classList.add('scale-125');
-            setTimeout(() => badge.classList.remove('scale-125'), 200);
+<footer id="about">
+  <div class="footer-logo">VELORA.</div>
+  <p>Fashion is an attitude.</p>
+  <p>© 2026 VELORA Fashion Store</p>
+  <p>Кыргызстан · Цены указаны в сомах</p>
+</footer>
 
-            // Если корзина пуста
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
-                        <div class="w-16 h-16 bg-brand-gray rounded-full flex items-center justify-center mb-4 text-gray-400">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
-                            </svg>
-                        </div>
-                        <p class="text-base font-medium text-brand-black">Ваша корзина пуста</p>
-                        <p class="text-sm text-gray-500 mt-1 max-w-xs">Добавьте понравившиеся модели из каталога, чтобы оформить заказ.</p>
-                    </div>
-                `;
-                totalEl.textContent = '0 ₽';
-                checkoutBtn.disabled = true;
-                return;
-            }
+<div class="overlay" id="overlay" onclick="closePanels()"></div>
+<aside class="side-panel" id="sidePanel">
+  <button class="close-panel" onclick="closePanels()">✕</button>
+  <div id="panelContent"></div>
+</aside>
 
-            checkoutBtn.disabled = false;
-
-            // Рендер списка товаров в корзине
-            container.innerHTML = cart.map((item, index) => `
-                <div class="flex gap-4 py-3 border-b border-gray-100 last:border-0">
-                    <img src="${item.image}" 
-                         onerror="this.src='https://placehold.co/150x200/F5F5F7/111111?text=ITEM'"
-                         alt="${item.name}" 
-                         class="w-20 h-24 object-cover rounded-xl bg-brand-gray flex-shrink-0">
-                    <div class="flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-start gap-2">
-                                <h4 class="text-sm font-semibold text-brand-black leading-tight">${item.name}</h4>
-                                <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 transition-colors p-1" title="Удалить">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                            <p class="text-xs text-gray-500 mt-1">Размер: <span class="font-medium text-brand-black">${item.size}</span></p>
-                        </div>
-                        
-                        <div class="flex items-center justify-between mt-3">
-                            <!-- Управление количеством -->
-                            <div class="flex items-center border border-gray-200 rounded-lg bg-white">
-                                <button onclick="updateQuantity(${index}, -1)" class="px-2.5 py-1 text-gray-600 hover:text-brand-black font-medium">−</button>
-                                <span class="px-2 text-xs font-semibold">${item.quantity}</span>
-                                <button onclick="updateQuantity(${index}, 1)" class="px-2.5 py-1 text-gray-600 hover:text-brand-black font-medium">+</button>
-                            </div>
-                            <p class="text-sm font-bold text-brand-black">${formatPrice(item.price * item.quantity)}</p>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-
-            // Подсчет итоговой суммы
-            const totalSum = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            totalEl.textContent = formatPrice(totalSum);
-        }
-
-        // Управление открытием/закрытием выдвижной корзины
-        const cartModal = document.getElementById('cart-modal');
-        const cartBackdrop = document.getElementById('cart-backdrop');
-        const cartPanel = document.getElementById('cart-panel');
-
-        function openCart() {
-            cartModal.classList.remove('hidden');
-            // Небольшая задержка для плавной CSS-анимации
-            requestAnimationFrame(() => {
-                cartBackdrop.classList.remove('opacity-0');
-                cartPanel.classList.remove('translate-x-full');
-            });
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeCart() {
-            cartBackdrop.classList.add('opacity-0');
-            cartPanel.classList.add('translate-x-full');
-            setTimeout(() => {
-                cartModal.classList.add('hidden');
-                document.body.style.overflow = '';
-            }, 300);
-        }
-
-        // Всплывающие уведомления (вместо alert)
-        function showToast(message, isSuccess = true) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            
-            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium transform transition-all duration-300 translate-y-4 opacity-0 ${
-                isSuccess ? 'bg-brand-black text-white' : 'bg-red-600 text-white'
-            }`;
-            
-            toast.innerHTML = `
-                <svg class="w-5 h-5 text-brand-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-                <span>${message}</span>
-            `;
-
-            container.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-4', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('translate-y-4', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
-        // Инициализация событий после загрузки страницы
-        document.addEventListener('DOMContentLoaded', () => {
-            renderProducts('all');
-            updateCartUI();
-
-            // Фильтры категорий
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.addEventListener('click', () => filterProducts(btn.dataset.category));
-            });
-
-            // Открытие/закрытие корзины
-            document.getElementById('open-cart-btn').addEventListener('click', openCart);
-            document.getElementById('close-cart-btn').addEventListener('click', closeCart);
-            cartBackdrop.addEventListener('click', closeCart);
-
-            // Оформление заказа
-            document.getElementById('checkout-btn').addEventListener('click', () => {
-                if (cart.length === 0) return;
-                
-                const orderNumber = Math.floor(10000 + Math.random() * 90000);
-                cart = [];
-                updateCartUI();
-                closeCart();
-                showToast(`Заказ #${orderNumber} успешно оформлен! Спасибо за покупку.`);
-            });
-
-            // Мобильное меню
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-            });
-        });
-    </script>
+<script src="script.js"></script>
 </body>
 </html>
