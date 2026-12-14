@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VESTA — My Online Shop</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topline">NEW SEASON • VESTA FASHION SHOP • PRICES IN SOM</div>
+
+<header class="site-header">
+  <div class="nav wrap">
+    <a class="brand" href="#home">VESTA</a>
+    <nav>
+      <button data-nav="home">Home</button>
+      <button data-nav="catalog">Catalog</button>
+      <button data-nav="about">About</button>
+    </nav>
+    <div class="nav-actions">
+      <button id="accountBtn" class="outline-btn">Login</button>
+      <button id="cartBtn" class="cart-btn">Cart <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="homePage">
+  <section class="hero wrap" id="home">
+    <div class="hero-copy">
+      <span class="eyebrow">NEW COLLECTION 2026</span>
+      <h1>Wear your<br><em>own story.</em></h1>
+      <p>Contemporary clothing, shoes and accessories designed for everyday style. Build your look your way.</p>
+      <button id="shopNow" class="gold-btn">Shop the collection →</button>
+    </div>
+    <div class="hero-art">
+      <div class="hero-circle"></div>
+      <div class="hero-card hero-card-one">LOOK<br><strong>01</strong></div>
+      <div class="hero-card hero-card-two">VESTA<br><strong>STUDIO</strong></div>
+      <div class="hero-label">STYLE / 26</div>
+    </div>
+  </section>
+
+  <section class="stats wrap">
+    <div><strong>16+</strong><span>products</span></div>
+    <div><strong>5</strong><span>categories</span></div>
+    <div><strong>100%</strong><span>school project</span></div>
+    <div><strong>сом</strong><span>local prices</span></div>
+  </section>
+
+  <section class="wrap section" id="catalog">
+    <div class="section-title">
+      <div><span class="eyebrow dark">SHOP BY CATEGORY</span><h2>Find your piece</h2></div>
+      <p>From everyday basics to statement details.</p>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input id="searchInput" placeholder="Search products...">
+      </div>
+      <select id="sortSelect">
+        <option value="default">Featured</option>
+        <option value="cheap">Price: low to high</option>
+        <option value="expensive">Price: high to low</option>
+        <option value="az">Name: A–Z</option>
+      </select>
+      <select id="priceSelect">
+        <option value="all">All prices</option>
+        <option value="5000">Up to 5,000 сом</option>
+        <option value="10000">Up to 10,000 сом</option>
+        <option value="20000">Up to 20,000 сом</option>
+      </select>
+    </div>
+
+    <div id="productsGrid" class="products-grid"></div>
+
+    <div class="promo">
+      <div><span class="eyebrow">YOUR STYLE / YOUR RULES</span><h2>One wardrobe.<br>Many versions of you.</h2></div>
+      <button id="allProductsBtn" class="light-btn">Explore all →</button>
+    </div>
+  </section>
+
+  <section class="about wrap section" id="about">
+    <div class="about-card">
+      <span class="eyebrow dark">ABOUT VESTA</span>
+      <h2>A school project built like a real shop.</h2>
+      <p>VESTA combines a visual frontend, a Python backend and an SQLite database. Products, users and orders are connected through the API, so the catalog is not just static HTML.</p>
+    </div>
+    <div class="about-points">
+      <div><b>01</b><span>Browse categories and search the catalog.</span></div>
+      <div><b>02</b><span>Add products to the cart and change quantities.</span></div>
+      <div><b>03</b><span>Register, log in, and use the admin dashboard.</span></div>
+    </div>
+  </section>
+</main>
+
+<section id="adminPage" class="admin-page hidden">
+  <div class="wrap">
+    <div class="admin-head"><div><span class="eyebrow dark">CONTROL CENTER</span><h1>Admin dashboard</h1><p>Add or remove products and update the admin password.</p></div><button id="backShop" class="outline-dark">← Store</button></div>
+    <div class="admin-layout">
+      <div class="admin-form card">
+        <h2>Add a product</h2>
+        <label>Name<input id="aName" placeholder="Cargo Pants"></label>
+        <label>Category<select id="aCategory"><option>Clothing</option><option>Shoes</option><option>Bags</option><option>Belts</option><option>Accessories</option></select></label>
+        <label>Price in som<input id="aPrice" type="number" min="1" placeholder="6100"></label>
+        <label>Icon / emoji<input id="aIcon" maxlength="4" placeholder="👖"></label>
+        <label>Description<textarea id="aDesc" placeholder="Short product description"></textarea></label>
+        <button id="addProductBtn" class="dark-btn">Add product</button>
+
+        <div class="password-area">
+          <h3>Change admin password</h3>
+          <label>New password<input id="newAdminPassword" type="password" placeholder="At least 4 characters"></label>
+          <button id="changePasswordBtn" class="gold-btn full">Save new password</button>
+        </div>
+      </div>
+      <div>
+        <div class="admin-products-head"><h2>Current products</h2><span id="adminCount"></span></div>
+        <div id="adminProducts" class="admin-products"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2026 VESTA — Grade 10 My Online Shop</p><p>Clothing • Shoes • Bags • Belts • Accessories</p></footer>
+
+<div id="loginModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" data-close="loginModal">×</button>
+    <div id="loginView">
+      <span class="eyebrow dark">ACCOUNT</span><h2>Welcome back</h2>
+      <form id="loginForm">
+        <label>Username<input id="loginUsername" required></label>
+        <label>Password<input id="loginPassword" type="password" required></label>
+        <button class="dark-btn full">Login</button>
+      </form>
+      <p class="switch">No account? <a href="register.html">Create one</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="cartModal" class="modal hidden">
+  <div class="modal-card large">
+    <button class="close" data-close="cartModal">×</button>
+    <span class="eyebrow dark">SHOPPING CART</span><h2>Your cart</h2>
+    <div id="cartItems"></div>
+    <div class="cart-bottom"><strong id="cartTotal">Total: 0 сом</strong><button id="checkoutBtn" class="gold-btn">Place demo order</button></div>
+  </div>
+</div>
+
+<script src="js/shop-api.js"></script>
+<script>
+const state={products:[],category:"All",cart:JSON.parse(localStorage.getItem("vestaCart")||"[]"),user:JSON.parse(localStorage.getItem("vestaUser")||"null")};
+
+const categories=[
+  ["All","All products","✦"],["Clothing","Tops, denim, outerwear","◒"],["Shoes","Sneakers & everyday shoes","⌁"],
+  ["Bags","Shoulder & everyday bags","□"],["Belts","Finishing details","—"],["Accessories","Caps, watches & more","◇"]
+];
+
+function money(n){return Number(n).toLocaleString("en-US")+" сом";}
+function saveCart(){localStorage.setItem("vestaCart",JSON.stringify(state.cart));updateCartCount();}
+function updateCartCount(){document.getElementById("cartCount").textContent=state.cart.reduce((a,x)=>a+x.qty,0);}
+function showHome(){document.getElementById("homePage").classList.remove("hidden");document.getElementById("adminPage").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+function scrollCatalog(){document.getElementById("catalog").scrollIntoView({behavior:"smooth"});}
+function renderCategories(){
+  document.getElementById("categoryGrid").innerHTML=categories.map(c=>`<button class="category-card ${state.category===c[0]?"selected":""}" data-cat="${c[0]}"><span>${c[2]}</span><b>${c[0]}</b><small>${c[1]}</small></button>`).join("");
+  document.querySelectorAll(".category-card").forEach(b=>b.onclick=()=>{state.category=b.dataset.cat;renderCategories();renderProducts();scrollCatalog();});
+}
+function renderProducts(){
+  let q=document.getElementById("searchInput").value.toLowerCase().trim();
+  let arr=state.products.filter(p=>(state.category==="All"||p.category===state.category)&&p.name.toLowerCase().includes(q));
+  let max=document.getElementById("priceSelect").value;
+  if(max!=="all")arr=arr.filter(p=>p.price<=Number(max));
+  const sort=document.getElementById("sortSelect").value;
+  if(sort==="cheap")arr.sort((a,b)=>a.price-b.price);
+  if(sort==="expensive")arr.sort((a,b)=>b.price-a.price);
+  if(sort==="az")arr.sort((a,b)=>a.name.localeCompare(b.name));
+  document.getElementById("productsGrid").innerHTML=arr.length?arr.map((p,i)=>`
+    <article class="product-card">
+      <div class="product-visual"><span class="product-badge">${i<3?"POPULAR":p.category}</span><span class="product-icon">${p.icon}</span></div>
+      <div class="product-info"><small>${p.category}</small><h3>${p.name}</h3><p>${p.description}</p>
+      <div class="product-bottom"><strong>${money(p.price)}</strong><button onclick="addToCart(${p.id})" class="add-btn">Add +</button></div></div>
+    </article>`).join(""):`<div class="empty">No products match your search.</div>`;
+}
+function addToCart(id){let item=state.cart.find(x=>x.id===id);if(item)item.qty++;else state.cart.push({id,qty:1});saveCart();}
+function openCart(){
+  const box=document.getElementById("cartItems");
+  let total=0;
+  if(!state.cart.length)box.innerHTML='<div class="empty">Your cart is empty.</div>';
+  else box.innerHTML=state.cart.map(item=>{let p=state.products.find(x=>x.id===item.id);if(!p)return"";total+=p.price*item.qty;return `<div class="cart-row"><div class="cart-icon">${p.icon}</div><div class="cart-info"><b>${p.name}</b><small>${money(p.price)}</small></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${item.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div><button class="remove" onclick="removeCart(${p.id})">Remove</button></div>`}).join("");
+  document.getElementById("cartTotal").textContent="Total: "+money(total);
+  document.getElementById("cartModal").classList.remove("hidden");
+}
+function changeQty(id,n){let x=state.cart.find(i=>i.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)state.cart=state.cart.filter(i=>i.id!==id);saveCart();openCart();}
+function removeCart(id){state.cart=state.cart.filter(i=>i.id!==id);saveCart();openCart();}
+async function checkout(){
+  if(!state.cart.length)return alert("Your cart is empty.");
+  if(!state.user)return alert("Please log in before placing a demo order.");
+  try{await ShopAPI.createOrder(state.user.token,state.cart);state.cart=[];saveCart();alert("Demo order created successfully.");document.getElementById("cartModal").classList.add("hidden");}
+  catch(e){alert(e.message);}
+}
+async function login(e){
+  e.preventDefault();
+  try{
+    const data=await ShopAPI.login(document.getElementById("loginUsername").value.trim(),document.getElementById("loginPassword").value);
+    state.user=data;localStorage.setItem("vestaUser",JSON.stringify(data));document.getElementById("loginModal").classList.add("hidden");updateAccount();
+    if(data.is_admin)openAdmin();
+  }catch(e){alert(e.message);}
+}
+function updateAccount(){
+  const b=document.getElementById("accountBtn");
+  b.textContent=state.user?(state.user.is_admin?"Admin":state.user.username):"Login";
+}
+async function openAdmin(){
+  if(!state.user||!state.user.is_admin)return alert("Admin access only.");
+  document.getElementById("homePage").classList.add("hidden");document.getElementById("adminPage").classList.remove("hidden");await renderAdmin();
+}
+async function renderAdmin(){
+  let products=await ShopAPI.getProducts();document.getElementById("adminCount").textContent=products.length+" products";
+  document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="admin-product-card"><div class="admin-icon">${p.icon}</div><h3>${p.name}</h3><small>${p.category}</small><strong>${money(p.price)}</strong><button onclick="deleteProduct(${p.id})" class="delete-btn">Delete</button></div>`).join("");
+}
+async function addProduct(){
+  try{
+    await ShopAPI.addProduct(state.user.token,{name:aName.value.trim(),category:aCategory.value,price:Number(aPrice.value),icon:aIcon.value.trim()||"🛍️",description:aDesc.value.trim()});
+    ["aName","aPrice","aIcon","aDesc"].forEach(id=>document.getElementById(id).value="");state.products=await ShopAPI.getProducts();renderProducts();await renderAdmin();alert("Product added.");
+  }catch(e){alert(e.message);}
+}
+async function deleteProduct(id){
+  if(!confirm("Delete this product?"))return;
+  try{await ShopAPI.deleteProduct(state.user.token,id);state.products=await ShopAPI.getProducts();renderProducts();await renderAdmin();saveCart();}catch(e){alert(e.message);}
+}
+async function changeAdminPassword(){
+  const p=document.getElementById("newAdminPassword").value;
+  try{await ShopAPI.changePassword(state.user.token,p);document.getElementById("newAdminPassword").value="";alert("Admin password changed.");}
+  catch(e){alert(e.message);}
+}
+async function init(){
+  state.products=await ShopAPI.getProducts();
+  renderCategories();renderProducts();updateCartCount();updateAccount();
+}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).classList.add("hidden"));
+document.getElementById("accountBtn").onclick=()=>{if(state.user?.is_admin)openAdmin();else document.getElementById("loginModal").classList.remove("hidden");};
+document.getElementById("cartBtn").onclick=openCart;
+document.getElementById("shopNow").onclick=scrollCatalog;
+document.getElementById("allProductsBtn").onclick=()=>{state.category="All";renderCategories();renderProducts();scrollCatalog();};
+document.getElementById("backShop").onclick=showHome;
+document.getElementById("loginForm").onsubmit=login;
+document.getElementById("checkoutBtn").onclick=checkout;
+document.getElementById("addProductBtn").onclick=addProduct;
+document.getElementById("changePasswordBtn").onclick=changeAdminPassword;
+document.getElementById("searchInput").oninput=renderProducts;
+document.getElementById("sortSelect").onchange=renderProducts;
+document.getElementById("priceSelect").onchange=renderProducts;
+document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>b.dataset.nav==="catalog"?scrollCatalog():b.dataset.nav==="about"?document.getElementById("about").scrollIntoView({behavior:"smooth"}):showHome());
+init();
+</script>
+</body>
+</html>
