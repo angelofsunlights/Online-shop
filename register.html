@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VESTA — Register</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topline">VESTA • CREATE YOUR ACCOUNT</div>
+<header class="site-header"><div class="nav wrap"><a class="brand" href="index.html">VESTA</a><div class="nav-actions"><a class="outline-btn" href="index.html">← Store</a></div></div></header>
+<main class="wrap" style="min-height:calc(100vh - 130px);display:grid;place-items:center;padding:50px 20px">
+<div class="modal-card" style="position:relative">
+<span class="eyebrow dark">NEW ACCOUNT</span>
+<h2>Create account</h2>
+<p style="color:var(--muted);margin-bottom:18px">Register to save your account and place demo orders.</p>
+<form id="registerForm">
+<label>Username<input id="username" required minlength="3" placeholder="Choose a username"></label>
+<label>Password<input id="password" type="password" required minlength="4" placeholder="Choose a password"></label>
+<label>Confirm password<input id="confirm" type="password" required minlength="4" placeholder="Repeat the password"></label>
+<button class="dark-btn full" style="margin-top:6px">Create account</button>
+</form>
+<p id="message" style="margin-top:15px;text-align:center"></p>
+<p class="switch">Already have an account? <a href="index.html">Go to login</a></p>
+</div>
+</main>
+<footer>© 2026 VESTA — Grade 10 My Online Shop</footer>
+<script src="js/shop-api.js"></script>
+<script>
+document.getElementById("registerForm").onsubmit=async e=>{
+ e.preventDefault();
+ const u=document.getElementById("username").value.trim();
+ const p=document.getElementById("password").value;
+ const c=document.getElementById("confirm").value;
+ const m=document.getElementById("message");
+ if(p!==c){m.textContent="Passwords do not match.";m.style.color="#a22";return}
+ try{await ShopAPI.register(u,p);m.textContent="Account created. You can now log in.";m.style.color="#56734f";document.getElementById("registerForm").reset();}
+ catch(err){m.textContent=err.message;m.style.color="#a22";}
+};
+</script>
+</body>
+</html>
