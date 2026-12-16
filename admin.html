@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VESTA — Admin</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:Arial,sans-serif; background:#f4f6f8; color:#17202a; }
+    header { padding:20px 5%; background:#111827; color:white; display:flex; justify-content:space-between; align-items:center; }
+    main { width:min(1100px,94%); margin:30px auto; }
+    section { background:white; padding:24px; margin-bottom:24px; border-radius:16px; box-shadow:0 5px 20px rgba(0,0,0,.08); }
+    h2 { margin-top:0; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { padding:10px; border-bottom:1px solid #ddd; text-align:left; }
+    input { padding:9px; width:100%; border:1px solid #ccc; border-radius:8px; }
+    button { padding:9px 13px; border:0; border-radius:8px; cursor:pointer; margin:2px; }
+    .primary { background:#f2c94c; }
+    .danger { background:#e74c3c; color:white; }
+    #message { margin:10px 0; }
+    @media(max-width:700px){ table{font-size:13px;} th:nth-child(1),td:nth-child(1){display:none;} }
+  </style>
+</head>
+<body>
+<header>
+  <strong>VESTA ADMIN</strong>
+  <a href="index.html" style="color:white">Shop</a>
+</header>
+
+<main>
+  <section>
+    <h2>Account management</h2>
+    <p>Admin can rename accounts, change passwords, change admin status, and delete accounts.</p>
+    <div id="message"></div>
+    <div id="users"></div>
+  </section>
+
+  <section>
+    <h2>Product management</h2>
+    <p>This section uses the product API. Your existing product-management UI can use the same endpoints.</p>
+    <div id="products"></div>
+  </section>
+</main>
+
+<script>
+async function api(url, options = {}) {
+  const response = await fetch(url, {
+    credentials: "same-origin",
+    ...options,
+    headers: {"Content-Type":"application/json", ...(options.headers || {})}
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+async function loadUsers() {
+  try {
+    const data = await api("/api/admin/users");
+    let html = `<table><tr><th>ID</th><th>Name</th><th>Username</th><th>Admin</th><th>Actions</th></tr>`;
+    for (const u of data.users) {
+      html += `
+        <tr>
+          <td>${u.id}</td>
+          <td><input id="name-${u.id}" value="${escapeHtml(u.name || "")}"></td>
+          <td><input id="username-${u.id}" value="${escapeHtml(u.username)}"></td>
+          <td>
+            <select id="admin-${u.id}">
+              <option value="0" ${u.is_admin ? "" : "selected"}>No</option>
+              <option value="1" ${u.is_admin ? "selected" : ""}>Yes</option>
+            </select>
+          </td>
+          <td>
+            <button class="primary" onclick="saveUser(${u.id})">Save</button>
+            <button onclick="changePassword(${u.id})">Change password</button>
+            <button class="danger" onclick="deleteUser(${u.id})">Delete</button>
+          </td>
+        </tr>`;
+    }
+    html += "</table>";
+    document.getElementById("users").innerHTML = html;
+  } catch (e) {
+    document.getElementById("message").textContent = e.message;
+  }
+}
+
+async function saveUser(id) {
+  try {
+    await api("/api/admin/users/" + id, {
+      method:"PUT",
+      body:JSON.stringify({
+        name:document.getElementById("name-"+id).value.trim(),
+        username:document.getElementById("username-"+id).value.trim(),
+        is_admin:Number(document.getElementById("admin-"+id).value)
+      })
+    });
+    document.getElementById("message").textContent = "Account updated.";
+    loadUsers();
+  } catch(e) { document.getElementById("message").textContent = e.message; }
+}
+
+async function changePassword(id) {
+  const password = prompt("Enter the new password (at least 6 characters):");
+  if (password === null) return;
+  if (password.length < 6) {
+    alert("Password must contain at least 6 characters.");
+    return;
+  }
+  try {
+    await api("/api/admin/users/" + id + "/password", {
+      method:"PUT",
+      body:JSON.stringify({password})
+    });
+    document.getElementById("message").textContent = "Password changed.";
+  } catch(e) { document.getElementById("message").textContent = e.message; }
+}
+
+async function deleteUser(id) {
+  if (!confirm("Delete this account?")) return;
+  try {
+    await api("/api/admin/users/" + id, {method:"DELETE"});
+    loadUsers();
+  } catch(e) { document.getElementById("message").textContent = e.message; }
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  }[c]));
+}
+
+loadUsers();
+</script>
+</body>
+</html>

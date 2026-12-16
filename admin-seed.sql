@@ -1,0 +1,6 @@
+-- Create the first VESTA administrator through server.py.
+-- Demo admin credentials:
+-- username: admin
+-- password: admin123
+--
+-- server.py should create this account with a password hash on first startup.
