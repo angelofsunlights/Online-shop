@@ -85,15 +85,9 @@ tables**:
 The database diagram is stored in the `images` folder so that GitHub can
 display it directly in this README.
 
-![VESTA five-table database diagram](images/database.png)
+[VESTA five-table database diagram](images/database.png)
 
-### Links to each table
 
--   [Users table](#users)
--   [Categories table](#categories)
--   [Products table](#products)
--   [Orders table](#orders)
--   [Order items table](#order-items)
 
 ### 1. Users
 
