@@ -97,7 +97,7 @@ tables**:
 The database diagram is stored in the `images` folder so that GitHub can
 display it directly in this README.
 
-![VESTA five-table database diagram](images/database.png)
+[VESTA five-table database diagram](images/database.png)
 
 
 ### 1. Users
@@ -196,6 +196,25 @@ SQLite's official documentation describes primary keys and foreign-key
 constraints as part of table definitions and relationships.
 
 ------------------------------------------------------------------------
+
+## Backend (`server.py`)
+
+I used **`server.py`** (Python) for the backend instead of HTML. HTML files (`index.html`, `register.html`) are only used for the frontend interface that the user sees, while `server.py` runs the web server, handles all logic, and connects to the SQLite database (`shop.db`).
+
+### What `server.py` does
+
+* **Runs the web server and API routes:** Receives requests from `js/shop-api.js`, processes them, and sends JSON responses back to the frontend.
+* **User registration and login (adding users):** Handles the `/api/register` and login routes, checks user data, hashes passwords before saving them, and adds new users to the `users` table in SQLite.
+* **Admin product management:** Allows the admin to **add, edit, and delete** products directly in the `products` table.
+* **Database connection:** Sends SQL queries to `shop.db` to read products, manage users, update inventory, and save customer orders.
+* **Security and validation:** Verifies login credentials and checks admin permissions before allowing changes to products or the admin password.
+
+### How it works in the project
+
+1. The user clicks a button on `index.html` or `register.html`.
+2. `js/shop-api.js` sends a request to `server.py`.
+3. `server.py` runs the required SQL query on `shop.db`.
+4. `server.py` returns the result (success, error, or data) back to the frontend.
 
 ## 4. SQL queries
 
