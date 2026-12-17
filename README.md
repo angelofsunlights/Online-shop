@@ -70,7 +70,7 @@ handles all backend logic instead of HTML. `server.py` processes the
 request and sends SQL queries to the SQLite database. SQLite returns
 rows, and `server.py` sends the response back to the frontend.
 
-![VESTA architecture diagram](images/diagram-5-table.png)
+[VESTA architecture diagram](images/diagram.png)
 
 ### My diagram in words
 
@@ -80,21 +80,6 @@ The user interacts with `index.html` and `register.html`.
 adding users and adding, editing or deleting products) and then returns
 the result to the frontend.
 
-### SQLite official documentation
-
--   [SQLite official website](https://sqlite.org/)
--   [SQLite official documentation](https://www.sqlite.org/docs.html)
--   [SQLite CREATE TABLE
-    documentation](https://www.sqlite.org/lang_createtable.html)
--   [SQLite Foreign Key
-    documentation](https://www.sqlite.org/foreignkeys.html)
--   [SQLite Schema Table
-    documentation](https://sqlite.org/schematab.html)
-
-These are official SQLite pages. SQLite documentation explains that
-`CREATE TABLE` defines table names, columns, types, primary keys and
-constraints, while foreign keys are used to enforce relationships
-between tables.
 
 ------------------------------------------------------------------------
 
@@ -112,15 +97,8 @@ tables**:
 The database diagram is stored in the `images` folder so that GitHub can
 display it directly in this README.
 
-![VESTA five-table database diagram](images/database-5-tables.png)
+![VESTA five-table database diagram](images/database.png)
 
-### Links to each table
-
--   [Users table](#users)
--   [Categories table](#categories)
--   [Products table](#products)
--   [Orders table](#orders)
--   [Order items table](#order-items)
 
 ### 1. Users
 
@@ -314,12 +292,3 @@ also has category filters, search and sorting.
 
 ------------------------------------------------------------------------
 
-## GitHub commits
-
-I will use at least 5 clear commits:
-
-1.  `Create shop frontend`
-2.  `Add responsive fashion design`
-3.  `Add Python API (server.py) and SQLite database`
-4.  `Add registration, login and admin dashboard`
-5.  `Complete README and project diagrams`
