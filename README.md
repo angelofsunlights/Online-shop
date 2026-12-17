@@ -61,7 +61,7 @@ processes the request and sends SQL queries to the SQLite database.
 SQLite returns rows, and the backend sends the response back to the
 frontend.
 
-![VESTA architecture diagram](images/diagram.png)
+[VESTA architecture diagram](images/diagram.png)
 
 ### My diagram in words
 
