@@ -70,23 +70,6 @@ The user interacts with `index.html` and `register.html`.
 or changes data in the SQLite database and then returns the result to
 the frontend.
 
-### SQLite official documentation
-
--   [SQLite official website](https://sqlite.org/)
--   [SQLite official documentation](https://www.sqlite.org/docs.html)
--   [SQLite CREATE TABLE
-    documentation](https://www.sqlite.org/lang_createtable.html)
--   [SQLite Foreign Key
-    documentation](https://www.sqlite.org/foreignkeys.html)
--   [SQLite Schema Table
-    documentation](https://sqlite.org/schematab.html)
-
-These are official SQLite pages. SQLite documentation explains that
-`CREATE TABLE` defines table names, columns, types, primary keys and
-constraints, while foreign keys are used to enforce relationships
-between tables.
-
-------------------------------------------------------------------------
 
 ## 3. Database --- 5 tables
 
@@ -102,7 +85,7 @@ tables**:
 The database diagram is stored in the `images` folder so that GitHub can
 display it directly in this README.
 
-![VESTA five-table database diagram](images/database-5-tables.png)
+![VESTA five-table database diagram](images/database.png)
 
 ### Links to each table
 
